@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Stops section titles from hiding under the sticky navbar */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+body {
+  background: #05060a;
+  color: #ffffff;
+}
+
+/* Respect users who turn off motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
