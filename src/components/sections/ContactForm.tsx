@@ -15,7 +15,7 @@ export default function ContactForm() {
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
-    if (FORM_ENDPOINT === "#") {
+    if (!FORM_ENDPOINT.startsWith("http")) {
       setStatus("not-connected");
       return;
     }
