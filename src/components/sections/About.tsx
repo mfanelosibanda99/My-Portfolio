@@ -4,6 +4,7 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import { SITE } from "@/lib/constants";
 import Certificates from "./Certificates";
 import AboutVideo from "./AboutVideo";
+import Journey from "./Journey";
 
 const HIGHLIGHTS = [
   {
@@ -71,6 +72,7 @@ export default function About() {
           ))}
         </div>
         <Certificates />
+        <Journey />
       </div>
     </section>
   );

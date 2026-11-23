@@ -1,3 +1,4 @@
+import ScrollProgress from "@/components/ui/ScrollProgress";
 import Navbar from "@/components/layout/Navbar";
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
@@ -22,9 +23,10 @@ export default function RootLayout({
     <html lang="en">
       <body className={`${inter.className} antialiased`}>
         <ParticlesBackground />
-         <Navbar />
-         <main>{children}</main>
-          <Footer />
+        <ScrollProgress />
+        <Navbar />
+        <main>{children}</main>
+        <Footer />
       </body>
     </html>
   );

@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
-import { NAV_LINKS, SITE } from "@/lib/constants";
+import { Download,Menu, X } from "lucide-react";
+import { CV_URL,NAV_LINKS, SITE } from "@/lib/constants";
 import { useActiveSection } from "@/hooks/useActiveSection";
+
 
 const SECTION_IDS = NAV_LINKS.map((link) => link.id);
 
@@ -37,10 +38,33 @@ export default function Navbar() {
         }`}
       >
         {/* Logo */}
-        <a href="#home" className="text-lg font-semibold tracking-tight">
-          {SITE.name.split(" ")[0]}
-          <span className="text-indigo-400">.</span>
-        </a>
+        <a
+  href="#home"
+  className="flex items-baseline gap-1 text-lg font-semibold tracking-tight"
+>
+  {SITE.name.split(" ")[0]}
+  <motion.span
+    aria-hidden="true"
+    className="inline-block h-2.5 w-2.5 rounded-full bg-indigo-400"
+    animate={{
+      scale: [1, 1.4, 1, 1.25, 1],
+      boxShadow: [
+        "0 0 0 0 rgba(129,140,248,0.6)",
+        "0 0 10px 3px rgba(129,140,248,0.6)",
+        "0 0 0 0 rgba(129,140,248,0.2)",
+        "0 0 8px 2px rgba(129,140,248,0.5)",
+        "0 0 0 0 rgba(129,140,248,0)",
+      ],
+    }}
+    transition={{
+      duration: 1.2,
+      times: [0, 0.15, 0.3, 0.45, 1],
+      repeat: Infinity,
+      repeatDelay: 0.8,
+      ease: "easeInOut",
+    }}
+  />
+</a>
 
         {/* Desktop links */}
         <ul className="hidden items-center gap-1 md:flex">
@@ -68,6 +92,14 @@ export default function Navbar() {
             );
           })}
         </ul>
+        <a
+  href={CV_URL}
+  download
+  className="hidden items-center gap-2 rounded-full border border-indigo-400/40 px-4 py-2 text-sm text-indigo-200 transition hover:bg-indigo-500/20 md:inline-flex"
+>
+  <Download size={14} />
+  CV
+</a>
 
         {/* Mobile menu button */}
         <button
@@ -106,6 +138,16 @@ export default function Navbar() {
                 </a>
               </li>
             ))}
+            <li>
+  <a
+    href={CV_URL}
+    download
+    className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm text-indigo-200"
+  >
+    <Download size={14} />
+    Download CV
+  </a>
+</li>
           </motion.ul>
         )}
       </AnimatePresence>

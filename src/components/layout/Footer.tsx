@@ -1,6 +1,6 @@
-import { ArrowUp, Mail } from "lucide-react";
+import { ArrowUp, Mail, MapPin } from "lucide-react";
 import { GithubIcon, LinkedinIcon, WhatsappIcon } from "@/components/ui/BrandIcons";
-import { COPYRIGHT_YEAR, NAV_LINKS, SITE, SOCIALS } from "@/lib/constants";
+import { COPYRIGHT_YEAR, LOCATION, NAV_LINKS, SITE, SOCIALS } from "@/lib/constants";
 
 const SOCIAL_LINKS = [
   { label: "Email", href: SOCIALS.email, icon: Mail },
@@ -23,6 +23,10 @@ export default function Footer() {
               <span className="text-indigo-400">.</span>
             </a>
             <p className="mt-2 max-w-xs text-sm text-white/50">{SITE.role}</p>
+<p className="mt-2 flex items-center justify-center gap-1.5 text-sm text-white/50 md:justify-start">
+  <MapPin size={14} className="text-indigo-400" />
+  {LOCATION}
+</p>
           </div>
 
           {/* Section links */}

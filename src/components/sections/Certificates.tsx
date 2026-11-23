@@ -1,6 +1,7 @@
 import { Award, ExternalLink } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import { CERTIFICATES } from "@/lib/constants";
+import Image from "next/image";
 
 export default function Certificates() {
   return (
@@ -16,13 +17,21 @@ export default function Certificates() {
           <Reveal key={cert.title} delay={(i % 3) * 0.1}>
             <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-400/40">
               {/* Picture placeholder: swap for a real <Image /> later */}
-              <div
-                aria-label="Certificate image placeholder"
-                className="flex aspect-video items-center justify-center bg-linear-to-br from-indigo-500/20 to-sky-400/10 text-white/30 transition group-hover:from-indigo-500/30"
-              >
-                <Award size={36} />
-              </div>
-
+              <div className="relative aspect-video overflow-hidden bg-linear-to-br from-indigo-500/20 to-sky-400/10">
+  {cert.image ? (
+    <Image
+      src={cert.image}
+      alt={`${cert.title} certificate`}
+      fill
+      sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+      className="object-cover object-top transition duration-500 group-hover:scale-105"
+    />
+  ) : (
+    <div className="flex h-full items-center justify-center text-white/30">
+      <Award size={36} />
+    </div>
+  )}
+</div>
               <div className="flex flex-1 flex-col p-6">
                 <h4 className="font-semibold">{cert.title}</h4>
                 <p className="mt-1 text-sm text-indigo-300">{cert.institution}</p>
