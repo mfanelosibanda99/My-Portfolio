@@ -2,11 +2,12 @@
 
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Code, ExternalLink, ImageIcon } from "lucide-react";
+import { Code, ExternalLink, ImageIcon, Maximize2 } from "lucide-react";
 import Reveal from "@/components/ui/Reveal";
 import SectionHeading from "@/components/ui/SectionHeading";
 import { PROJECTS } from "@/lib/constants";
 import Image from "next/image";
+import ImageLightbox from "@/components/ui/ImageLightbox";
 
 const CATEGORIES = ["All", ...Array.from(new Set(PROJECTS.map((p) => p.category)))];
 
@@ -19,6 +20,11 @@ function linkProps(href: string) {
 
 export default function Projects() {
   const [active, setActive] = useState("All");
+  const [viewer, setViewer] = useState<{
+  title: string;
+  images: string[];
+  index: number;
+} | null>(null);
 
   const visible =
     active === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === active);
@@ -69,22 +75,41 @@ export default function Projects() {
                 <Reveal delay={(i % 3) * 0.1} className="h-full">
                   <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm transition duration-300 hover:-translate-y-1 hover:border-indigo-400/40">
                    <div className="relative aspect-video overflow-hidden bg-linear-to-br from-indigo-500/20 to-sky-400/10">
-  {project.image ? (
+{project.image ? (
+  <button
+    type="button"
+    onClick={() =>
+      setViewer({
+        title: project.title,
+        images: project.gallery ?? [project.image!],
+        index: 0,
+      })
+    }
+    aria-label={`View ${project.title} mockups`}
+    className="group/view relative block aspect-video w-full cursor-zoom-in overflow-hidden bg-linear-to-br from-indigo-500/20 to-sky-400/10"
+  >
     <Image
       src={project.image}
       alt={`${project.title} screenshot`}
       fill
       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-      className="object-cover object-top transition duration-500 group-hover:scale-105"
+      className="object-cover object-top transition duration-500 group-hover/view:scale-105"
     />
-  ) : (
-    <div className="flex h-full items-center justify-center text-white/30">
-      <ImageIcon size={36} />
-    </div>
-  )}
-  <span className="absolute left-3 top-3 z-10 rounded-full bg-black/40 px-3 py-1 text-xs text-white/70 backdrop-blur-sm">
-    {project.category}
-                      </span>
+    <span className="absolute inset-0 flex items-center justify-center bg-black/0 text-white opacity-0 transition group-hover/view:bg-black/40 group-hover/view:opacity-100">
+      <Maximize2 size={28} />
+    </span>
+    <span className="absolute left-3 top-3 z-10 rounded-full bg-black/40 px-3 py-1 text-xs text-white/70 backdrop-blur-sm">
+      {project.category}
+    </span>
+  </button>
+) : (
+  <div className="relative flex aspect-video items-center justify-center bg-linear-to-br from-indigo-500/20 to-sky-400/10 text-white/30">
+    <ImageIcon size={36} />
+    <span className="absolute left-3 top-3 rounded-full bg-black/40 px-3 py-1 text-xs text-white/70 backdrop-blur-sm">
+      {project.category}
+    </span>
+  </div>
+)}
                      </div>
 
                     <div className="flex flex-1 flex-col p-6">
@@ -130,6 +155,15 @@ export default function Projects() {
           </AnimatePresence>
         </div>
       </div>
+      {viewer && (
+  <ImageLightbox
+    images={viewer.images}
+    index={viewer.index}
+    alt={`${viewer.title} mockup`}
+    onClose={() => setViewer(null)}
+    onChange={(i) => setViewer({ ...viewer, index: i })}
+  />
+)}
     </section>
   );
 }

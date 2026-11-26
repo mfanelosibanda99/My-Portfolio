@@ -72,11 +72,26 @@ export const SKILL_GROUPS = [
 ] as const;
 
 // Replace the placeholder text and "#" links with your real project details later
-export const PROJECTS = [
+type Project = {
+  title: string;
+  category: string;
+  image?: string;     // card picture
+  gallery?: string[]; // optional: several mockups for the viewer
+  description: string;
+  tags: string[];
+  liveUrl: string;
+  codeUrl: string;
+};
+export const PROJECTS: Project[] = [
   {
     title: "Mabale Primary Website",
     category: "Frontend and Backend",
-    image: "/images/projects/mabale.png",
+    image: "/images/projects/mabale.png" ,
+         gallery: [
+  "/images/projects/mabale.jpg",
+  "/images/projects/mabale-2.jpg",
+  "/images/projects/mabale-3.jpg",
+],
     description:
       "Mabale Primary School’s website, designed to help parents and prospective pupils learn about the school and apply. Built with React and Tailwind CSS, with animated page banners, a video hero, and demo dashboards for admin, parents, and the public.",
     tags: ["React", "Tailwind CSS", "Responsive"],
