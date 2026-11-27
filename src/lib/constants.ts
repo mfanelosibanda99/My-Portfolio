@@ -199,7 +199,8 @@ export const CERTIFICATES = [
 
 export const ABOUT_VIDEO = "/videos/about.mp4";
 
-export const CV_URL = "/cv/mfanelo-sibanda.pdf";
+export const CV_URL = "/cv/Mfanelo-Sibanda-CV.pdf";
+export const CV_FILENAME = "Mfanelo-Sibanda-CV.pdf";
 
 // The Hero types these out one after another
 export const TYPED_ROLES = [

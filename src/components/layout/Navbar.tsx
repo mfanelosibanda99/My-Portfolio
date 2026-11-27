@@ -3,8 +3,9 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Download,Menu, X } from "lucide-react";
-import { CV_URL,NAV_LINKS, SITE } from "@/lib/constants";
+import { CV_FILENAME, CV_URL,NAV_LINKS, SITE } from "@/lib/constants";
 import { useActiveSection } from "@/hooks/useActiveSection";
+
 
 
 const SECTION_IDS = NAV_LINKS.map((link) => link.id);
@@ -93,8 +94,9 @@ export default function Navbar() {
           })}
         </ul>
         <a
+       
   href={CV_URL}
-  download
+  download ={CV_FILENAME}
   className="hidden items-center gap-2 rounded-full border border-indigo-400/40 px-4 py-2 text-sm text-indigo-200 transition hover:bg-indigo-500/20 md:inline-flex"
 >
   <Download size={14} />
@@ -141,7 +143,7 @@ export default function Navbar() {
             <li>
   <a
     href={CV_URL}
-    download
+    download ={CV_FILENAME}
     className="flex items-center gap-2 rounded-xl px-4 py-3 text-sm text-indigo-200"
   >
     <Download size={14} />

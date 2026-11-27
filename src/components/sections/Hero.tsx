@@ -5,7 +5,7 @@ import { ArrowDown, ArrowRight, Download } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/ui/BrandIcons";
 import TypingText from "@/components/ui/TypingText";
 import { useTyped } from "@/hooks/useTyped";
-import { CV_URL, SITE, SOCIALS, TYPED_ROLES } from "@/lib/constants";
+import { CV_FILENAME, CV_URL, SITE, SOCIALS, TYPED_ROLES } from "@/lib/constants";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 
 // Change "Hello, I’m " here if you want different wording
@@ -87,7 +87,7 @@ export default function Hero() {
           </a>
           <a
             href={CV_URL}
-            download
+            download ={CV_FILENAME}
             className="inline-flex items-center justify-center gap-2 rounded-full border border-indigo-400/40 bg-indigo-500/10 px-6 py-3 text-sm font-medium text-indigo-200 transition hover:bg-indigo-500/20"
           >
             <Download size={16} />
